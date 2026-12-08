@@ -3,7 +3,7 @@
   "version": "2.1.7",
   "description": "Windows FiveM launcher, optimizer and gaming tools",
   "author": "PMPKINS",
-  "main": "src/main.js",
+  "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis",
@@ -24,9 +24,14 @@
       "en-US"
     ],
     "files": [
-      "src/**/*",
-      "package.json"
-    ],
+  "**/*",
+  "!build/**",
+  "!*.bat",
+  "!*.md",
+  "!.github/**",
+  "!dist/**",
+  "!node_modules/electron/**"
+],
     "asarUnpack": [
       "node_modules/ffmpeg-static/**"
     ],
