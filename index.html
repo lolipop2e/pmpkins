@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; img-src 'self' data: file: https://cdn.discordapp.com; media-src 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMPKINS Launcher</title>
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/index.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/jetbrains-mono/index.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M15 10h4M15 14h4M5 18v3"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+  <symbol id="i-ram" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2M5 17v3M19 17v3"/></symbol>
+  <symbol id="i-svc" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM13 4.2 21 3v8.5h-8zM3 13h7.5v7L3 19zM13 13h8v8l-8-1.2z"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M12 11h.01M7 17h10"/></symbol>
+  <symbol id="i-input" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-fivem" viewBox="0 0 24 24"><path d="M4 21 10.5 3h3L20 21h-3.5l-2.2-6.5h-4.6L7.5 21zM10.7 11.5h2.6L12 7.5z"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 13.5h.01"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6 12.6 21 3 11.4 11.4 3zM9 15l-3 3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5 9 12l10 7zM5 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M19 3 11 11M9 9l6 6-5 6H3l1-6zM7 17l2 2"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M8 5.5A15 15 0 0 0 4.5 6.6C2.6 9.5 2 12.4 2.3 15.2a15 15 0 0 0 4.4 2.3l.9-1.5M16 5.5a15 15 0 0 1 3.5 1.1c1.9 2.9 2.5 5.8 2.2 8.6a15 15 0 0 1-4.4 2.3l-.9-1.5M7 15.5c3.2 1.5 6.8 1.5 10 0M8.5 5.5l.6 1.3a12 12 0 0 1 5.8 0l.6-1.3"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/></symbol>
+  <linearGradient id="gemA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent-hi)"/><stop offset=".55" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-lo)"/></linearGradient>
+  <linearGradient id="gemB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 64 64"><path fill="url(#gemA)" d="M32 3 55 17v30L32 61 9 47V17z"/><path fill="#ffffff" opacity=".18" d="M32 3 55 17 32 27 9 17z"/><path fill="#000" opacity=".22" d="M32 27v34l23-14V17z"/><path fill="url(#gemB)" d="M32 22 42 30 32 44 22 30z"/><path fill="#fff" opacity=".55" d="M32 22 37 26 32 30 27 26z"/></symbol>
+</svg>
+
+<div class="bg" id="bg"></div>
+<div class="app" id="app">
+
+  <header class="titlebar">
+    <div class="tb-brand"><svg class="logo"><use href="#logo"/></svg><b>PMPKINS</b></div>
+    <nav class="tb-tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="tb-title" id="tbTitle"></div>
+    <div class="tb-right">
+      <span class="badge" id="adminBadge">...</span><span class="badge hidden" id="verBadge"></span>
+      <button class="wbtn" id="railToggle" title="Show / hide side panel"><svg class="ic"><use href="#i-panel"/></svg></button>
+      <button class="wbtn" id="logToggle" title="Show / hide console"><svg class="ic"><use href="#i-term"/></svg></button>
+      <button class="wbtn" id="wMin" title="Minimize"><svg class="ic"><use href="#i-min"/></svg></button>
+      <button class="wbtn" id="wMax" title="Maximize"><svg class="ic"><use href="#i-max"/></svg></button>
+      <button class="wbtn close" id="wClose" title="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <aside class="side">
+    <div class="brand"><svg class="logo"><use href="#logo"/></svg><div><b>PMPKINS</b><small>TWEAKS LAUNCHER</small></div></div>
+    <nav id="nav">
+      <button data-view="home"><svg class="ic"><use href="#i-grid"/></svg>Overview</button>
+      <button type="button" class="nav-cap nav-fold" id="catFold" aria-expanded="false">OPTIMIZE <span class="fold-n">8</span></button>
+      <button class="nv-cat" data-view="cat/cpu"><svg class="ic"><use href="#i-cpu"/></svg>CPU</button>
+      <button class="nv-cat" data-view="cat/gpu"><svg class="ic"><use href="#i-gpu"/></svg>GPU</button>
+      <button class="nv-cat" data-view="cat/net"><svg class="ic"><use href="#i-net"/></svg>Network</button>
+      <button class="nv-cat" data-view="cat/mem"><svg class="ic"><use href="#i-ram"/></svg>Memory</button>
+      <button class="nv-cat" data-view="cat/svc"><svg class="ic"><use href="#i-svc"/></svg>Service</button>
+      <button class="nv-cat" data-view="cat/win"><svg class="ic"><use href="#i-win"/></svg>Windows Tweaks</button>
+      <button class="nv-cat" data-view="cat/disk"><svg class="ic"><use href="#i-disk"/></svg>SSD / HDD</button>
+      <button class="nv-cat" data-view="cat/input"><svg class="ic"><use href="#i-input"/></svg>Input Lag</button>
+      <div class="nav-cap">GAMES</div>
+      <button data-view="booster"><svg class="ic"><use href="#i-rocket"/></svg>Game Booster</button>
+      <button data-view="fivem"><svg class="ic"><use href="#i-fivem"/></svg>FiveM</button>
+      <button data-view="game"><svg class="ic"><use href="#i-bolt"/></svg>Priority Boost</button>
+      <button data-view="launcher"><svg class="ic"><use href="#i-server"/></svg>Play</button>
+      <div class="nav-cap">TOOLS</div>
+      <button data-view="sound"><svg class="ic"><use href="#i-vol"/></svg>Sound</button>
+      <button data-view="music"><svg class="ic"><use href="#i-note"/></svg>Music</button>
+      <button data-view="tools"><svg class="ic"><use href="#i-tools"/></svg>Tools</button>
+      <button data-view="settings"><svg class="ic"><use href="#i-gear"/></svg>Settings</button>
+    </nav>
+    <div class="side-foot"><span class="live-dot" id="liveDot"></span><div><b>PMPKINS</b><small id="liveText">Live Boost off</small></div></div>
+  </aside>
+
+  <div class="subtabs" id="subtabs"></div>
+
+  <main class="content" id="content">
+
+  <!-- ======== OVERVIEW ======== -->
+  <section class="page" id="page-home">
+    <div class="ov-top">
+      <div class="ov-hero">
+        <span class="ov-kicker">PERFORMANCE</span>
+        <div class="hero-count"><b id="ovCount">0</b><span>/ <i id="ovTotal">0</i> tweaks on</span></div>
+        <p class="hero-sub" id="ovSub">Loading…</p>
+        <div class="bar"><i id="ovBar"></i></div>
+        <div class="ov-actions">
+          <button type="button" class="btn violet cta" id="pcApply" title="Turns on the safe FPS tweaks and the Live Boost options that fit this PC"><svg class="ic"><use href="#i-bolt"/></svg>Optimize for this PC</button>
+          <button class="btn" id="presetBtn" title="Turns on the FPS tweaks of every category in one click">MAX FPS preset</button>
+          <button class="btn ghost" id="restartPc" title="Restarts Windows after a 10 second countdown (click again to cancel)"><svg class="ic"><use href="#i-refresh"/></svg>Restart PC</button>
+        </div>
+        <div class="tiles" id="ovTiles"></div>
+      </div>
+      <div class="ov-live">
+        <span class="ov-kicker">LIVE</span>
+        <div class="gauges">
+          <div class="gauge-card" id="gCpu"><div class="ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42"/></svg><div class="num"><b>--</b><small>%</small></div></div><div class="g-info"><span class="cap">CPU</span><b class="g-main">--</b><small class="g-sub">&nbsp;</small></div></div>
+          <div class="gauge-card" id="gRam"><div class="ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42"/></svg><div class="num"><b>--</b><small>%</small></div></div><div class="g-info"><span class="cap">RAM</span><b class="g-main">--</b><small class="g-sub">&nbsp;</small></div></div>
+          <div class="gauge-card" id="gGpu"><div class="ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42"/></svg><div class="num"><b>--</b><small>%</small></div></div><div class="g-info"><span class="cap">GPU</span><b class="g-main">--</b><small class="g-sub">&nbsp;</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel pc-card" id="pcCard">
+      <div class="pc-top"><span class="ov-kicker">YOUR PC</span><span class="pc-sub" id="pcSub">Detecting your hardware…</span></div>
+      <div class="pc-chips" id="pcChips"></div>
+      <ul class="pc-tips" id="pcTips"></ul>
+    </div>
+    <span class="ov-kicker ov-sec">TWEAKS</span>
+    <div class="cards" id="ovCards"></div>
+    <div id="ctrlResult" class="result"></div>
+  </section>
+
+  <!-- ======== CATEGORY (CPU, GPU, ...) ======== -->
+  <section class="page hidden" id="page-cat">
+    <div class="page-head">
+      <div class="row top"><span class="head-ic"><svg class="ic"><use id="catIcon" href="#i-cpu"/></svg></span><div><h1 id="catTitle">CPU</h1><p id="catDesc"></p></div></div>
+      <div class="row"><button class="btn ghost" id="catZero" title="Undo every tweak of this category"><svg class="ic"><use href="#i-undo"/></svg>Set to 0%</button><button class="btn ghost" id="catFull">100%</button></div>
+    </div>
+    <div class="cards one" id="catCards"></div>
+    <div class="sub hidden" data-page="cat" data-sub="net">
+      <div class="panel gap-top">
+        <div class="panel-head"><div><h3>Quick network actions</h3><p>One-off commands. Nothing to undo.</p></div><div class="row"><button class="btn small" id="netFlush">Flush DNS</button><button class="btn small" id="netTcp" title="Auto-tuning normal, RSS on">TCP defaults</button></div></div>
+        <div id="netResult" class="result"></div>
+      </div>
+      <div class="panel gap-top">
+        <div class="panel-head"><div><h3>QoS policy</h3><p>Adds Policy-based QoS rules to Local Group Policy. Untick + Apply removes them.</p></div>
+          <div class="row"><button class="btn ghost small" id="openGpedit" title="Opens a fresh gpedit window">OPEN GPEDIT</button><button class="btn ghost small" id="repairQos" title="Fixes the gpedit error: Errors while reading policies from this GPO">REPAIR</button><button class="btn primary" id="applyQos">APPLY</button></div></div>
+        <div class="two">
+          <label class="chk"><input type="checkbox" id="qPie"><span class="box"></span><span class="chk-t"><b>pie</b><small>FiveM_b3889_GTAProcess.exe</small></span></label>
+          <label class="chk"><input type="checkbox" id="qPie2"><span class="box"></span><span class="chk-t"><b>pie2</b><small>FiveM_b3258_GTAProcess.exe</small></span></label>
+          <label class="chk"><input type="checkbox" id="qPie3"><span class="box"></span><span class="chk-t"><b>pie3</b><small>FiveM_b3889_GTAProcess.exe</small></span></label>
+          <label class="chk"><input type="checkbox" id="qPie4"><span class="box"></span><span class="chk-t"><b>pie4</b><small>FiveM_b3258_GTAProcess.exe</small></span></label>
+        </div>
+        <div id="qosResult" class="result"></div>
+      </div>
+
+    </div>
+    <div class="sub hidden" data-page="cat" data-sub="disk">
+      <div class="panel gap-top"><div class="panel-head"><div><h3>TRIM now</h3><p>Tells your SSDs which blocks are free, so writes stay fast. Hard drives are skipped. Can take a minute.</p></div><button class="btn violet" id="diskTrim">RUN TRIM</button></div><div id="diskResult" class="result"></div></div>
+    </div>
+    <div class="sub hidden" data-page="cat" data-sub="input">
+      <div class="gap-top"></div>
+      <div class="cols-2">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Mouse</h3><p>Pointer speed and Enhance Pointer Precision, applied instantly.</p></div><button class="btn primary" id="applyMouse">APPLY</button></div>
+          <div class="seg" id="mousePresets"><button data-p="slow">Slow</button><button data-p="raw" class="active">1:1 RAW</button><button data-p="fast">Fast</button><button data-p="max">Max</button><button data-p="win">Windows</button></div>
+          <div class="slider-row"><span>Speed <b id="mouseVal">10</b> / 20</span><input type="range" id="mouseSpeed" min="1" max="20" value="10"></div>
+          <label class="chk"><input type="checkbox" id="mRaw" checked><span class="box"></span><span class="chk-t"><b>1:1 mode</b><small>Enhance Pointer Precision off</small></span></label>
+          <div id="mouseResult" class="result"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Keyboost</h3><p>Fastest key repeat, no Sticky / Filter Keys popups. Applied instantly.</p></div><button class="btn primary" id="kApply">APPLY</button></div>
+          <div class="slider-row"><span>Repeat speed <b id="kSpeedV">31</b> / 31</span><input type="range" id="kSpeed" min="0" max="31" value="31"></div>
+          <div class="slider-row"><span>Repeat delay <b id="kDelayV">0</b> / 3 (0 = shortest)</span><input type="range" id="kDelay" min="0" max="3" value="0"></div>
+          <div id="kResult" class="result"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="catResult" class="result"></div>
+  </section>
+
+  <!-- ======== GAME BOOSTER ======== -->
+  <section class="page hidden full" id="page-booster">
+    <div class="lib">
+      <div class="lib-list">
+        <div class="search-box"><svg class="ic"><use href="#i-search"/></svg><input id="libSearch" placeholder="Search games" spellcheck="false"></div>
+        <div class="lib-tools"><span class="cap" id="libCount">GAMES</span><div class="row"><button class="wbtn" id="libAdd" title="Add a game (.exe)"><svg class="ic"><use href="#i-plus"/></svg></button><button class="wbtn" id="libRefresh" title="Search again"><svg class="ic"><use href="#i-refresh"/></svg></button></div></div>
+        <div class="seg mini" id="libTabs"><button data-t="all" class="active">All</button><button data-t="Steam">Steam</button><button data-t="Epic">Epic</button><button data-t="other">Other</button></div>
+        <div class="lib-items" id="libItems"><div class="empty">Looking for games…</div></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="stage-art" id="stageArt"></div>
+        <div class="stage-title" id="stageTitle"></div>
+        <div class="dock" id="dock">
+          <img class="dock-ic" id="dockIc" alt="">
+          <div class="dock-name"><b id="dockName">Pick a game</b><small id="dockSub">Boost frees memory and arms Live Boost for that game</small></div>
+          <button class="btn violet" id="dockBoost" disabled><svg class="ic"><use href="#i-rocket"/></svg>Boost</button>
+          <button class="btn white" id="dockPlay" disabled><svg class="ic"><use href="#i-play"/></svg>Play</button>
+          <button class="wbtn" id="dockFolder" title="Open game folder" disabled><svg class="ic"><use href="#i-folder"/></svg></button>
+          <button class="wbtn hidden" id="dockRemove" title="Remove from list"><svg class="ic"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FIVEM ======== -->
+  <section class="page hidden" id="page-fivem">
+    <div class="page-head"><div><h1>FiveM</h1><p>One-click fixes for FiveM. Toggles can be switched back any time.</p></div><span class="chip" id="fmChip">…</span></div>
+    <div class="panel slim"><span class="cap">FIVEM INSTALL</span><span class="mono dim" id="fmPath">Checking…</span></div>
+    <div id="fmGroups"></div>
+    <div id="fpsResult" class="result"></div>
+  </section>
+
+  <!-- ======== PLAY ======== -->
+  <section class="page hidden" id="page-launcher">
+    <div class="launch-grid">
+      <div class="panel">
+        <h3 class="cap">QUICK CONNECT</h3>
+        <input id="qcInput" placeholder="IP:Port or cfx.re/join/code" spellcheck="false">
+        <button class="btn primary big" id="qcConnect"><svg class="ic"><use href="#i-play"/></svg>CONNECT</button>
+        <h3 class="cap cap2">RECENT</h3>
+        <div id="recent" class="recent"></div>
+        <h3 class="cap cap2">LAUNCH OPTIONS</h3>
+        <label class="chk"><input type="checkbox" id="optAutoBoost" checked><span class="box"></span><span class="chk-t"><b>Auto Live Boost</b></span></label>
+        <label class="chk"><input type="checkbox" id="optCloseBrowsers"><span class="box"></span><span class="chk-t"><b>Close Chrome / Edge / Firefox</b><small>Unsaved tabs are lost</small></span></label>
+      </div>
+      <div class="col">
+        <div class="toolbar"><h3 class="cap">MY SERVERS <span id="srvCount"></span></h3>
+          <div class="row"><button id="refreshBtn" class="btn ghost small"><svg class="ic"><use href="#i-refresh"/></svg>Refresh</button><button id="addToggle" class="btn small"><svg class="ic"><use href="#i-plus"/></svg>Add server</button></div></div>
+        <div id="addForm" class="panel addform hidden"><input id="serverName" placeholder="Name (optional)"><input id="serverAddress" placeholder="IP:Port or cfx.re/join/code" spellcheck="false"><button id="addServer" class="btn primary">Save</button></div>
+        <div id="serverGrid" class="server-grid"></div>
+        <div class="lower-grid">
+          <div class="panel"><div class="panel-head"><h3 class="cap">DETAILS</h3><span id="detailSub" class="mono dim"></span></div><div id="serverDetails" class="details empty">Select a server.</div></div>
+          <div class="panel"><div class="panel-head"><h3 class="cap">PLAYERS</h3><span id="playerCount" class="chip">0 visible</span></div><input id="playerSearch" class="search" placeholder="Search players"><div id="playerList" class="players empty">Select a server.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======== PRIORITY BOOST (Live Boost) ======== -->
+  <section class="page hidden" id="page-game">
+    <div class="panel-head top-head"><div><h1>Priority Boost</h1><p id="lbSub">Waiting for a game.</p></div><button class="btn primary" id="lbToggle">START LIVE BOOST</button></div>
+    <div class="stat4">
+      <div class="stat"><small>CPU</small><b id="lbCpu">-</b></div><div class="stat"><small>RAM</small><b id="lbRam">-</b></div>
+      <div class="stat"><small>GPU</small><b id="lbGpu">-</b></div><div class="stat"><small>GAME</small><b id="lbGame">-</b></div>
+    </div>
+    <div class="lb-grid">
+      <div class="col">
+      <div class="panel"><h3 class="cap">PROCESSES <span id="lbCount"></span></h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>PID</th><th>CPU</th><th>Priority</th><th></th></tr></thead><tbody id="lbRows"><tr><td colspan="5" class="empty">Start Live Boost to see processes.</td></tr></tbody></table></div></div>
+        <div class="panel">
+          <h3 class="cap">MY GAMES</h3>
+          <p class="small-p">Live Boost only boosts games in this list. FiveM and GTA V are built in.</p>
+          <div class="row grow gap-top-s"><input id="gameName" list="procList" placeholder="e.g. RobloxPlayerBeta.exe" spellcheck="false"><datalist id="procList"></datalist><button class="btn primary small" id="addGame">Add</button><button class="btn ghost small" id="refreshGames" title="Refresh"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+          <div id="gameList" class="list"></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="panel">
+          <h3 class="cap">BOOST OPTIONS</h3>
+          <label class="chk"><input type="checkbox" data-lb="gamePriority"><span class="box"></span><span class="chk-t"><b>Game priority</b><small>Game set to High</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="ccd"><span class="box"></span><span class="chk-t"><b>Pin game to first CCD</b><small>Dual-CCD Ryzen only (12+ cores). On 7950X3D / 9950X3D CCD 0 has the V-Cache; on 9950X3D2 both CCDs have it, so pinning only stops cross-CCD hops. Test it: can raise or lower FPS</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="pcore"><span class="box"></span><span class="chk-t"><b>Pin game to P-cores</b><small>Hybrid Intel only (12th gen and newer). Keeps the game off the E-cores. Windows already favours the P-cores, so test it: can raise or lower FPS</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="tamer"><span class="box"></span><span class="chk-t"><b>Background tamer</b><small>Lowers busy apps (browsers, launchers)</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="affinity"><span class="box"></span><span class="chk-t"><b>Smart affinity</b><small>Background apps use fewer cores (the E-cores on hybrid Intel)</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="power"><span class="box"></span><span class="chk-t"><b>Power plan switch</b><small>High Performance while gaming</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="ram"><span class="box"></span><span class="chk-t"><b>RAM cleaner</b><small>Trims background app memory</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="timer"><span class="box"></span><span class="chk-t"><b>Timer lowest</b><small>See Tools &gt; Timer for limits</small></span></label>
+          <label class="chk"><input type="checkbox" data-lb="nosleep"><span class="box"></span><span class="chk-t"><b>No sleep</b><small>Screen stays on in game</small></span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======== SOUND ======== -->
+  <section class="page hidden" id="page-sound">
+    <div class="panel-head top-head"><div><h2>Sound</h2><p id="sndSub">Starting the audio engine…</p></div><span class="chip" id="sndLive">STARTING</span></div>
+    <div class="cols-2">
+      <div class="panel">
+        <h3 class="cap">OUTPUT (HEADPHONES / SPEAKERS)</h3>
+        <div class="dev-list" id="sndOutDevs"><div class="empty">Loading…</div></div>
+        <div class="snd-master" id="sndOutBox">
+          <button class="snd-mute" id="sndOutMute" type="button" title="Mute"></button>
+          <div class="snd-ctl"><input type="range" id="sndOutVol" min="0" max="100" step="1" value="0"><div class="meter"><i id="sndOutMeter"></i></div></div>
+          <span class="snd-val mono" id="sndOutVal">--</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="cap">INPUT (MICROPHONE)</h3>
+        <div class="dev-list" id="sndInDevs"><div class="empty">Loading…</div></div>
+        <div class="snd-master" id="sndInBox">
+          <button class="snd-mute" id="sndInMute" type="button" title="Mute"></button>
+          <div class="snd-ctl"><input type="range" id="sndInVol" min="0" max="100" step="1" value="0"><div class="meter"><i id="sndInMeter"></i></div></div>
+          <span class="snd-val mono" id="sndInVal">--</span>
+        </div>
+        <label class="row-switch"><span class="chk-t"><b>Live mic level</b><small>Opens the mic only while this page is open, so the bar can move (Windows may show the mic as in use)</small></span><span class="switch"><input type="checkbox" id="sndMicLive" checked><span></span></span></label>
+      </div>
+    </div>
+    <div class="panel gap-top">
+      <div class="panel-head"><div><h3>App volume</h3><p>Apps that have played sound on the selected output. Same as the Windows volume mixer, but live.</p></div></div>
+      <div id="sndApps" class="snd-apps"><div class="empty">Waiting for apps…</div></div>
+    </div>
+  </section>
+
+
+  <section class="page hidden" id="page-music">
+    <div id="muPage">
+      <div class="panel-head top-head"><div><h2>Music</h2><p id="muHeadSub">Plays your own songs from this PC and keeps playing while you use other pages.</p></div><div class="row"><div class="seg" id="muMode"><button type="button" data-m="local" class="active">Local files</button><button type="button" data-m="spotify">Spotify</button></div><span class="chip" id="muCount">Empty</span></div></div>
+      <div id="muLocal">
+      <div class="panel mu-player">
+        <div class="mu-now"><span class="mu-disc" aria-hidden="true"><svg class="ic"><use href="#i-note"/></svg></span><div class="mu-meta"><b id="muTitle">Nothing playing</b><small id="muSub">Add songs or a folder to begin</small></div></div>
+        <div class="mu-seekrow"><span class="mono" id="muCur">0:00</span><input type="range" id="muSeek" min="0" max="0" step="1" value="0" aria-label="Seek"><span class="mono" id="muDur">0:00</span></div>
+        <div class="mu-ctrls">
+          <button type="button" class="mu-b" id="muShuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+          <button type="button" class="mu-b" id="muPrev" title="Previous" aria-label="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+          <button type="button" class="mu-b mu-play" id="muPlay" title="Play" aria-label="Play"><svg class="ic"><use href="#i-play"/></svg></button>
+          <button type="button" class="mu-b" id="muNext" title="Next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+          <button type="button" class="mu-b" id="muRepeat" title="Repeat: all" aria-label="Repeat" aria-pressed="true"><svg class="ic"><use href="#i-repeat"/></svg></button>
+          <div class="mu-volbox"><button type="button" class="mu-b" id="muMute" title="Mute" aria-label="Mute"><svg class="ic"><use href="#i-vol"/></svg></button><input type="range" id="muVol" min="0" max="100" step="1" value="60" aria-label="Volume"><span class="mono" id="muVolVal">60</span></div>
+        </div>
+      </div>
+      <div class="panel gap-top">
+        <div class="panel-head"><div><h3>Playlist</h3><p>MP3, FLAC, WAV, OGG, OPUS, M4A and AAC.</p></div><div class="row"><button class="btn ghost small" id="muAdd">Add songs</button><button class="btn ghost small" id="muAddDir">Add folder</button><button class="btn ghost small" id="muClear">Clear</button></div></div>
+        <div id="muList" class="mu-list"><div class="empty">Loading…</div></div>
+      </div>
+      </div>
+      <div id="muSp" class="hidden">
+        <div class="panel" id="spSetup">
+          <h3>Connect Spotify</h3>
+          <p class="sp-note">Controls the Spotify app on this PC. Needs Spotify Premium. Songs play in the Spotify app, so PMPKINS stays light.</p>
+          <ol class="sp-steps">
+            <li><span>Open the Spotify dashboard and create an app. Any name works, choose Web API.</span><button type="button" class="btn ghost small" id="spDash">Open dashboard</button></li>
+            <li><span>Add this Redirect URI to the app and save.</span><div class="sp-copy"><input id="spRedirect" readonly spellcheck="false" aria-label="Redirect URI"><button type="button" class="btn ghost small" id="spCopy">Copy</button></div></li>
+            <li><span>Paste the Client ID shown on the app page.</span><input id="spId" placeholder="Client ID" spellcheck="false" autocomplete="off" aria-label="Spotify Client ID"></li>
+          </ol>
+          <div class="row"><button type="button" class="btn primary" id="spConnect">Connect</button><button type="button" class="btn ghost hidden" id="spCancel">Cancel</button><button type="button" class="btn ghost hidden" id="spLink">Copy login link</button></div>
+          <p class="result" id="spSetupMsg"></p>
+        </div>
+        <div id="spMain" class="hidden">
+          <div class="panel mu-player">
+            <div class="mu-now"><span class="mu-disc" id="spDisc" aria-hidden="true"><svg class="ic"><use href="#i-note"/></svg></span><div class="mu-meta"><b id="spTitle">Nothing playing</b><small id="spSub">Open Spotify and press Play</small></div><span class="chip" id="spDevChip"></span></div>
+            <div class="mu-seekrow"><span class="mono" id="spCur">0:00</span><input type="range" id="spSeek" min="0" max="0" step="1" value="0" aria-label="Seek"><span class="mono" id="spDur">0:00</span></div>
+            <div class="mu-ctrls">
+              <button type="button" class="mu-b" id="spShuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+              <button type="button" class="mu-b" id="spPrev" title="Previous" aria-label="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+              <button type="button" class="mu-b mu-play" id="spPlay" title="Play" aria-label="Play"><svg class="ic"><use href="#i-play"/></svg></button>
+              <button type="button" class="mu-b" id="spNext" title="Next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+              <button type="button" class="mu-b" id="spRepeat" title="Repeat: off" aria-label="Repeat" aria-pressed="false"><svg class="ic"><use href="#i-repeat"/></svg></button>
+              <div class="mu-volbox"><span class="mu-vi" aria-hidden="true"><svg class="ic"><use href="#i-vol"/></svg></span><input type="range" id="spVol" min="0" max="100" step="1" value="50" aria-label="Spotify volume"><span class="mono" id="spVolVal">--</span></div>
+            </div>
+            <p class="result err" id="spMsg"></p>
+          </div>
+          <div class="cols-2 gap-top">
+            <div class="panel"><div class="panel-head"><div><h3>Playlists</h3><p>Click one to play it.</p></div></div><div id="spLists" class="mu-list"><div class="empty">Loading…</div></div></div>
+            <div class="panel"><div class="panel-head"><div><h3>Devices</h3><p>Where Spotify plays.</p></div><button type="button" class="btn ghost small" id="spRefresh">Refresh</button></div><div class="sp-devs" id="spDevs"><div class="empty">Loading…</div></div><div class="row gap-top-s"><button type="button" class="btn ghost small" id="spDisconnect">Disconnect Spotify</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======== TOOLS ======== -->
+  <section class="page hidden" id="page-tools">
+    <div class="subnav" data-page="tools">
+      <button data-sub="cross" class="active">Crosshair</button><button data-sub="vitals">Vitals overlay</button><button data-sub="clips">Clips</button><button data-sub="timer">Timer</button><button data-sub="lookup">ID lookup</button>
+    </div>
+
+    <div class="sub" data-page="tools" data-sub="cross">
+      <div class="panel">
+        <div class="panel-head"><div><h3>Crosshair</h3><p>An always-on-top dot or cross in the middle of your screen. Works in Borderless Windowed. Some servers do not allow overlays, so check their rules.</p></div><label class="switch"><input type="checkbox" id="xEnabled"><span></span></label></div>
+        <div class="cross-grid">
+          <div>
+            <div class="seg" id="xShape"><button data-v="dot">DOT</button><button data-v="cross">CROSS</button><button data-v="crossplus">CROSS+</button><button data-v="circle">CIRCLE</button></div>
+            <div class="swatches" id="xColors"></div>
+            <label class="chk"><input type="checkbox" id="xAuto"><span class="box"></span><span class="chk-t"><b>Auto show when FiveM opens</b></span></label>
+          </div>
+          <div>
+            <div class="slider-row"><span>Size <b id="xSizeV"></b></span><input type="range" id="xSize" min="2" max="40"></div>
+            <div class="slider-row"><span>Gap <b id="xGapV"></b></span><input type="range" id="xGap" min="0" max="20"></div>
+            <div class="slider-row"><span>Thickness <b id="xThickV"></b></span><input type="range" id="xThick" min="1" max="8"></div>
+            <div class="slider-row"><span>Opacity <b id="xOpV"></b></span><input type="range" id="xOp" min="10" max="100"></div>
+            <canvas id="xPreview" width="240" height="120" class="preview"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub hidden" data-page="tools" data-sub="vitals">
+      <div class="panel">
+        <div class="panel-head"><div><h3>Vitals overlay</h3><p>Show CPU, GPU, RAM and VRAM on top of your game.</p></div><label class="switch"><input type="checkbox" id="vEnabled"><span></span></label></div>
+        <div class="stat4">
+          <div class="stat"><small>CPU</small><b id="vCpu">-</b></div><div class="stat"><small>GPU</small><b id="vGpu">-</b></div>
+          <div class="stat"><small>RAM</small><b id="vRam">-</b></div><div class="stat"><small>VRAM</small><b id="vVram">-</b></div>
+        </div>
+        <h3 class="cap cap2">POSITION</h3>
+        <div class="seg" id="vCorner"><button data-v="tl">Top left</button><button data-v="tr">Top right</button><button data-v="bl">Bottom left</button><button data-v="br">Bottom right</button></div>
+        <h3 class="cap cap2">SHOW</h3>
+        <div class="two">
+          <label class="chk"><input type="checkbox" data-vi="cpu"><span class="box"></span><span class="chk-t"><b>CPU</b></span></label>
+          <label class="chk"><input type="checkbox" data-vi="gpu"><span class="box"></span><span class="chk-t"><b>GPU</b></span></label>
+          <label class="chk"><input type="checkbox" data-vi="ram"><span class="box"></span><span class="chk-t"><b>RAM</b></span></label>
+          <label class="chk"><input type="checkbox" data-vi="vram"><span class="box"></span><span class="chk-t"><b>VRAM</b></span></label>
+        </div>
+        <p class="dim small-p">FPS is not shown: reading a game's frame rate needs a driver-level hook, which anti-cheat can flag.</p>
+      </div>
+    </div>
+
+    <div class="sub hidden" data-page="tools" data-sub="clips">
+      <div class="panel-head"><div><h3>Clip editor</h3><p id="clipFolder" class="mono dim"></p></div><div class="row"><button class="btn ghost small" id="clipChoose">Choose folder</button><button class="btn small" id="clipRefresh">Refresh</button></div></div>
+      <div class="editor-grid">
+        <div class="panel">
+          <video id="clipVideo" controls preload="metadata"></video>
+          <div class="trim" aria-label="Trim range">
+            <div class="tr-track" id="trTrack"><div class="tr-range" id="trRange"></div><div class="tr-play" id="trPlay"></div><div class="tr-h" id="trS" data-h="s" title="Drag to set start"></div><div class="tr-h" id="trE" data-h="e" title="Drag to set end"></div></div>
+            <div class="trim-time"><span>Now <b id="clipNow">0:00.0</b></span><span id="clipLen">Length 0:00.0</span></div>
+          </div>
+          <div class="row wrap"><button class="btn small" id="clipSetS" title="Shortcut: I">Set start here</button><button class="btn small" id="clipSetE" title="Shortcut: O">Set end here</button><button class="btn ghost small" id="clipPreview">Preview</button><button class="btn ghost small" id="clipReset">Reset</button></div>
+          <p id="clipHint" class="small-p">Select a clip on the right. Drag the blue handles, or play and press <b>I</b> (start) / <b>O</b> (end).</p>
+        </div>
+        <div class="col">
+          <div class="panel clip-list" id="clipList"><div class="empty">No clips found.</div></div>
+          <div class="panel">
+            <div class="two"><div><small class="dim">Start</small><input id="clipStart" type="text" value="0:00.0" spellcheck="false"></div><div><small class="dim">End</small><input id="clipEnd" type="text" value="0:00.0" spellcheck="false"></div></div>
+            <label class="chk"><input type="checkbox" id="clipPrecise" checked><span class="box"></span><span class="chk-t"><b>Exact cut</b><small>Cuts exactly where you set it (a bit slower). Turn off for an instant cut that may start up to a second early.</small></span></label>
+            <div class="row wrap"><button class="btn primary" id="clipExport">EXPORT</button><button class="btn ghost" id="clipOpen">Open</button><button class="btn ghost" id="clipReveal">Show in folder</button><button class="btn danger" id="clipDelete">Delete</button></div>
+            <div id="clipResult" class="result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub hidden" data-page="tools" data-sub="timer">
+      <div class="panel">
+        <h3>Timer resolution</h3>
+        <p>Asks Windows for a finer system timer while the helper runs. The reading is the real value Windows reports right now.</p>
+        <div class="stat4"><div class="stat"><small>CURRENT</small><b id="tCur">-</b></div><div class="stat"><small>BEST POSSIBLE</small><b id="tBest">-</b></div><div class="stat"><small>DEFAULT</small><b id="tWorst">-</b></div><div class="stat"><small>HELPER</small><b id="tHelper">off</b></div></div>
+        <div class="row wrap"><button class="btn primary" data-t="best">SET LOWEST (best)</button><button class="btn" data-t="0.5">SET 0.5 ms</button><button class="btn" data-t="1">SET 1.0 ms</button><button class="btn ghost" id="tStop">RELEASE</button><button class="btn ghost" id="tRead">Re-read</button></div>
+        <div class="tip">On Windows 10 (2004+) and Windows 11, a program's timer request only affects other programs when the global option is enabled. It needs administrator rights and a reboot, and it is Windows 11 only.
+          <div class="row" style="margin-top:10px"><button class="btn small" id="tGlobal">Enable global timer requests</button></div><div id="tResult" class="result"></div></div>
+      </div>
+    </div>
+
+    <div class="sub hidden" data-page="tools" data-sub="lookup">
+      <div class="opt-grid">
+        <div class="panel opt"><h3>Discord ID</h3><p class="small-p">Copies the ID and opens DiscordLookup in your browser.</p><input id="discordId" placeholder="123456789012345678" spellcheck="false"><button class="btn primary" id="discordLookup">Look up</button><div id="discordResult" class="result"></div></div>
+        <div class="panel opt"><h3>SteamID / Steam hex</h3><p class="small-p">Copies the ID and opens SteamID.pro in your browser.</p><input id="steamId" placeholder="steam:110000112345678" spellcheck="false"><button class="btn primary" id="steamLookup">Look up</button><div id="steamResult" class="result"></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======== SETTINGS ======== -->
+  <section class="page hidden" id="page-settings">
+    <div class="cols-2">
+      <div class="panel">
+        <h3 class="cap">STARTUP</h3>
+        <label class="row-switch"><span class="chk-t"><b>Close the window while a game runs</b><small>Frees the window's memory. Live Boost keeps working from the tray icon</small></span><span class="switch"><input type="checkbox" id="cSleep"><span></span></span></label>
+        <label class="row-switch"><span class="chk-t"><b>Start with Windows</b><small>Works in the installed app</small></span><span class="switch"><input type="checkbox" id="cAuto"><span></span></span></label>
+        <h3 class="cap cap2">APPEARANCE</h3>
+        <p class="small-p">Pick a JPG, PNG or WEBP. Large images are resized once so the launcher stays smooth.</p>
+        <div class="row wrap"><button class="btn primary" id="chooseBackground">Choose image</button><button class="btn ghost" id="resetBackground">Use default</button></div>
+        <div id="backgroundStatus" class="result"></div>
+        <h3 class="cap cap2">ACCENT COLOR</h3>
+        <div class="accents" id="accents"></div>
+        <h3 class="cap cap2">TEXT COLOR</h3>
+        <div class="wheel-row">
+          <div class="wheel" id="wheelBox"><canvas id="wheel" width="144" height="144"></canvas><i id="wheelDot"></i></div>
+          <div class="wheel-side">
+            <div class="slider-row" style="margin-top:0"><span>Text brightness <b id="wBriV">100</b>%</span><input type="range" id="wBri" min="30" max="100" value="100"></div>
+            <div class="swatches" id="textSw"></div>
+            <div class="row"><span class="chip mono" id="wHex">#E9EBF0</span><button class="btn ghost small" id="textReset">Reset</button></div>
+          </div>
+        </div>
+        <div class="slider-row"><span>Text weight <b id="wtV">Normal</b></span><input type="range" id="wt" min="0" max="300" step="50" value="0"></div>
+        <div class="slider-row"><span>Background dim <b id="dimV">55</b>%</span><input type="range" id="dim" min="0" max="95" value="55"></div>
+      </div>
+      <div class="panel">
+        <h3 class="cap">RESET</h3>
+        <p class="small-p">Puts every setting PMPKINS changed back to your original values (registry, power plan, DNS, QoS).</p>
+        <div class="row wrap"><button class="btn danger" id="restoreAll">RESTORE DEFAULTS</button></div>
+        <div id="resetResult" class="result"></div>
+        <h3 class="cap cap2">DISCORD PANEL</h3>
+        <p class="small-p">Paste your server ID (Server Settings &gt; Widget &gt; turn on "Enable Server Widget", copy the Server ID). Leave empty to hide the member list.</p>
+        <div class="row grow gap-top-s"><input id="dcId" placeholder="Server ID, e.g. 123456789012345678" spellcheck="false"><button class="btn violet small" id="dcSave">Save</button></div>
+        <div id="dcResult" class="result"></div>
+        <label class="row-switch"><span class="chk-t"><b>Show side panel</b><small>PC info and Discord on the right (hidden on narrow windows)</small></span><span class="switch"><input type="checkbox" id="railOn" checked><span></span></span></label>
+      </div>
+    </div>
+  </section>
+
+
+  </main>
+
+  <aside class="rail" id="rail">
+    <div class="rcard">
+      <div class="rcard-head"><span class="cap">THIS PC</span><span class="badge" id="sAdmin">…</span></div>
+      <div class="kv"><span>CPU</span><b id="sCpu">…</b></div>
+      <div class="kv"><span>GPU</span><b id="sGpu">…</b></div>
+      <div class="kv"><span>RAM</span><b id="sRam">…</b></div>
+      <div class="kv"><span>OS</span><b id="sOs">…</b></div>
+      <div class="kv"><span>FiveM</span><b id="sFivem">…</b></div>
+      <span id="sCores" class="hidden"></span>
+      <label class="row-switch"><span class="chk-t"><b>Live Boost</b><small>Boosts games while they run</small></span><span class="switch"><input type="checkbox" id="cLive"><span></span></span></label>
+      <div class="rbtns"><button class="btn small" id="cleanRam" title="Frees unused memory now"><svg class="ic"><use href="#i-broom"/></svg>Clean RAM</button><button class="btn small" id="clearCache"><svg class="ic"><use href="#i-trash"/></svg>FiveM cache</button></div>
+    </div>
+    <div class="dcard" id="dcCard">
+      <div class="dc-head"><span class="dc-tag">DISCORD</span><div class="dc-srv"><span class="dc-ic" id="dcIc"><svg class="ic"><use href="#i-discord"/></svg></span><div><b id="dcName">Discord</b><small id="dcOnline">Not set up</small></div></div></div>
+      <div class="dc-cap cap">ONLINE MEMBERS</div>
+      <div class="dc-list" id="dcList"><div class="empty">Add your server ID in Settings to show who is online.</div></div>
+      <button class="btn discord" id="dcJoin">Connect</button>
+    </div>
+  </aside>
+
+  <footer class="console hidden" id="console">
+    <div class="console-head"><span>CONSOLE</span><button id="clearLog">CLEAR</button></div>
+    <div id="consoleLines" class="console-lines"></div>
+  </footer>
+</div>
+
+<div class="modal hidden" id="boostModal">
+  <div class="mbox">
+    <div class="m-ic"><img id="bmIc" alt=""><span class="m-ok hidden" id="bmOk"><svg class="ic"><use href="#i-check"/></svg></span></div>
+    <b class="m-name" id="bmName">Game</b>
+    <small class="m-step" id="bmStep">Preparing…</small>
+    <div class="m-bar"><i id="bmBar"></i></div>
+    <div class="m-pct"><span class="dots" id="bmDots"></span><b id="bmPct">0</b><small>%</small></div>
+    <div class="m-grid hidden" id="bmGrid"></div>
+    <div class="m-btns hidden" id="bmBtns"><button class="btn ghost" id="bmClose">Close</button><button class="btn white" id="bmPlay"><svg class="ic"><use href="#i-play"/></svg>Play now</button></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="crosshair-draw.js"></script>
+<script src="core.js"></script>
+<script src="home.js"></script>
+<script src="categories.js"></script>
+<script src="booster.js"></script>
+<script src="fivem.js"></script>
+<script src="launcher.js"></script>
+<script src="optimize.js"></script>
+<script src="tools.js"></script>
+<script src="sound.js"></script>
+<script src="music.js"></script>
+<script src="spotify.js"></script>
+<script src="appearance.js"></script>
+<script src="shell.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
