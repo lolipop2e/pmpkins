@@ -23,7 +23,7 @@
     "electronLanguages": [
       "en-US"
     ],
-    "files": [
+   "files": [
   "**/*",
   "!build/**",
   "!*.bat",
